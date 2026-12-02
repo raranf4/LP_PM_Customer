@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Maximizer Customer | JobConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #15233f;
+    --blue: #3568df;
+    --purple: #7657d9;
+    --background: #f7f8fc;
+    --muted: #788298;
+    --border: #e8eaf2;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: white;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    font-size: 14px;
+    color: #68758b;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-button {
+    background: var(--blue);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* HERO */
+.hero {
+    background: var(--background);
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--blue);
+    background: #eaf0ff;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(35px, 5vw, 54px);
+    line-height: 1.17;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 490px;
+    margin-bottom: 30px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 14px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: #214fbd;
+    transform: translateY(-2px);
+}
+
+.hero-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+}
+
+/* VISUAL */
+.career-preview {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(28,48,91,.08);
+    transform: rotate(1deg);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.preview-header strong {
+    font-size: 14px;
+}
+
+.preview-header span {
+    font-size: 11px;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.cv-preview {
+    margin-top: 20px;
+    background: #f8f9fd;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.cv-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.cv-avatar {
+    width: 42px;
+    height: 42px;
+    background: #dce6ff;
+    border-radius: 50%;
+}
+
+.cv-top strong {
+    font-size: 13px;
+    display: block;
+}
+
+.cv-top small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.cv-line {
+    height: 7px;
+    background: #e3e8f3;
+    border-radius: 20px;
+    margin: 10px 0;
+}
+
+.cv-line.short {
+    width: 60%;
+}
+
+.cv-line.medium {
+    width: 82%;
+}
+
+.cv-label {
+    font-size: 10px;
+    color: var(--blue);
+    font-weight: 800;
+    margin-top: 18px;
+}
+
+.preview-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.preview-box {
+    background: #edf2ff;
+    padding: 14px;
+    border-radius: 9px;
+}
+
+.preview-box strong {
+    display: block;
+    color: var(--blue);
+    font-size: 15px;
+}
+
+.preview-box small {
+    font-size: 10px;
+    color: #697894;
+}
+
+/* SECTION */
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 45px;
+}
+
+.section-heading span {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    line-height: 1.25;
+    letter-spacing: -1px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BENEFITS */
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.benefit {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 26px;
+}
+
+.benefit-number {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.benefit h3 {
+    font-size: 17px;
+    margin: 14px 0 8px;
+}
+
+.benefit p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PACKAGES */
+.packages-section {
+    background: var(--background);
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.package {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.package.featured {
+    border: 2px solid var(--blue);
+    box-shadow: 0 15px 40px rgba(53,104,223,.10);
+}
+
+.package-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.package h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    margin: 13px 0 7px;
+}
+
+.package-description {
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 22px 0;
+}
+
+.package ul {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+.package li {
+    font-size: 13px;
+    color: #58657b;
+    margin: 11px 0;
+}
+
+.package li::before {
+    content: "✓";
+    color: var(--blue);
+    font-weight: 800;
+    margin-right: 9px;
+}
+
+.package-button {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    color: var(--blue);
+    background: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.package-button:hover,
+.featured .package-button {
+    background: var(--blue);
+    color: white;
+}
+
+/* PROCESS */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.process-item {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.process-number {
+    font-family: 'Manrope', sans-serif;
+    color: #c8d5f5;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.process-item h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.process-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ORDER */
+.order-section {
+    background: var(--background);
+}
+
+.order-wrapper {
+    max-width: 720px;
+    margin: auto;
+    padding: 38px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.order-wrapper h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.order-wrapper > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 27px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: var(--blue);
+}
+
+.notice {
+    display: none;
+    margin-top: 15px;
+    padding: 13px;
+    background: #edf5ff;
+    color: #2456a5;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer p {
+    color: #aab7cc;
+    font-size: 12px;
+}
+
+@media(max-width: 850px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .career-preview {
+        max-width: 500px;
+    }
+
+    .package-grid,
+    .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .package-grid,
+    .benefit-grid,
+    .process-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .order-wrapper {
+        padding: 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="#" class="logo">Job<span>Connect.</span></a>
+
+        <nav class="nav-links">
+            <a href="#manfaat">Manfaat</a>
+            <a href="#paket">Pilihan Paket</a>
+            <a href="#cara-kerja">Cara Kerja</a>
+        </nav>
+
+        <a href="#paket" class="nav-button">Lihat Paket</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div>
+            <span class="eyebrow">CAREER DEVELOPMENT SERVICE</span>
+
+            <h1>
+                Persiapkan Kariermu, Mulai dari <span>Sekarang.</span>
+            </h1>
+
+            <p>
+                Tingkatkan kesiapan dalam melamar pekerjaan dengan layanan
+                pendukung karier JobConnect. Mulai dari evaluasi CV hingga
+                perlengkapan melamar kerja yang lebih terstruktur.
+            </p>
+
+            <a href="#paket" class="primary-button">Temukan Paket yang Sesuai</a>
+
+            <div class="hero-note">
+                Layanan pendukung karier untuk fresh graduate dan pencari kerja.
+            </div>
+        </div>
+
+        <div class="career-preview">
+
+            <div class="preview-header">
+                <strong>Career Preparation</strong>
+                <span>JOBCONNECT</span>
+            </div>
+
+            <div class="cv-preview">
+                <div class="cv-top">
+                    <div class="cv-avatar"></div>
+                    <div>
+                        <strong>Curriculum Vitae</strong>
+                        <small>Professional CV Preview</small>
+                    </div>
+                </div>
+
+                <div class="cv-label">PROFILE</div>
+                <div class="cv-line"></div>
+                <div class="cv-line medium"></div>
+
+                <div class="cv-label">EDUCATION</div>
+                <div class="cv-line"></div>
+                <div class="cv-line short"></div>
+
+                <div class="cv-label">SKILLS</div>
+                <div class="cv-line medium"></div>
+            </div>
+
+            <div class="preview-bottom">
+                <div class="preview-box">
+                    <strong>01</strong>
+                    <small>CV Review</small>
+                </div>
+
+                <div class="preview-box">
+                    <strong>02</strong>
+                    <small>Career Guide</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="manfaat">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Career Support</span>
+            <h2>Lebih Siap Menghadapi Dunia Kerja</h2>
+            <p>
+                Persiapkan kebutuhan melamar kerja melalui materi dan layanan
+                pendukung yang dirancang untuk membantu pencari kerja.
+            </p>
+        </div>
+
+        <div class="benefit-grid">
+
+            <div class="benefit">
+                <span class="benefit-number">01 / CV</span>
+                <h3>CV Lebih Terarah</h3>
+                <p>Dapatkan masukan untuk memperbaiki struktur dan isi CV agar lebih informatif.</p>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-number">02 / PREPARATION</span>
+                <h3>Persiapan Lebih Lengkap</h3>
+                <p>Pelajari panduan dan materi yang mendukung proses melamar pekerjaan.</p>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-number">03 / APPLICATION</span>
+                <h3>Dokumen Lebih Terstruktur</h3>
+                <p>Gunakan template dan checklist untuk membantu menyiapkan dokumen lamaran.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="packages-section" id="paket">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Career Packages</span>
+            <h2>Pilih Layanan Sesuai Kebutuhanmu</h2>
+            <p>
+                Tersedia beberapa pilihan layanan pendukung karier
+                dengan manfaat dan harga yang berbeda.
+            </p>
+        </div>
+
+        <div class="package-grid">
+
+            <article class="package">
+                <span class="package-label">Paket 01</span>
+                <h3>CV Review</h3>
+                <p class="package-description">Evaluasi dan masukan untuk meningkatkan kualitas CV.</p>
+
+                <div class="price">Rp25.000</div>
+
+                <ul>
+                    <li>Evaluasi struktur CV</li>
+                    <li>Masukan isi dan informasi</li>
+                    <li>Rekomendasi perbaikan</li>
+                    <li>Saran penyusunan CV</li>
+                </ul>
+
+                <button class="package-button" onclick="selectPackage('CV Review')">
+                    Pilih Paket
+                </button>
+            </article>
+
+            <article class="package featured">
+                <span class="package-label">Paket 02 · Rekomendasi</span>
+                <h3>Career Preparation</h3>
+                <p class="package-description">Paket persiapan karier dengan materi yang lebih lengkap.</p>
+
+                <div class="price">Rp50.000</div>
+
+                <ul>
+                    <li>Fasilitas CV Review</li>
+                    <li>Panduan persiapan wawancara</li>
+                    <li>Template surat lamaran</li>
+                    <li>Checklist persiapan melamar</li>
+                </ul>
+
+                <button class="package-button" onclick="selectPackage('Career Preparation')">
+                    Pilih Paket
+                </button>
+            </article>
+
+            <article class="package">
+                <span class="package-label">Paket 03</span>
+                <h3>Application Kit</h3>
+                <p class="package-description">Perlengkapan dokumen untuk membantu proses melamar kerja.</p>
+
+                <div class="price">Rp20.000</div>
+
+                <ul>
+                    <li>Template CV profesional</li>
+                    <li>Template surat lamaran</li>
+                    <li>Checklist dokumen lamaran</li>
+                    <li>Panduan penggunaan template</li>
+                </ul>
+
+                <button class="package-button" onclick="selectPackage('Application Kit')">
+                    Pilih Paket
+                </button>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section id="cara-kerja">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>How It Works</span>
+            <h2>Mulai Persiapan Kariermu</h2>
+            <p>Ikuti langkah sederhana untuk mengajukan layanan.</p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-item">
+                <div class="process-number">01</div>
+                <h3>Pilih Layanan</h3>
+                <p>Tentukan paket sesuai kebutuhan persiapan kariermu.</p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-number">02</div>
+                <h3>Isi Data Pemesanan</h3>
+                <p>Lengkapi informasi dan detail layanan yang dipilih.</p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-number">03</div>
+                <h3>Konfirmasi Pesanan</h3>
+                <p>Ikuti informasi selanjutnya untuk proses pembayaran dan penerimaan layanan.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="order-section" id="pesan">
+    <div class="container">
+
+        <div class="order-wrapper">
+            <h2>Pesan Layanan Karier</h2>
+            <p>Isi informasi berikut untuk mengajukan layanan JobConnect.</p>
+
+            <form id="orderForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="name" placeholder="Nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="email@contoh.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" id="phone" placeholder="08xxxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status Saat Ini</label>
+                        <select id="status" required>
+                            <option value="">Pilih status</option>
+                            <option>Fresh Graduate</option>
+                            <option>Siswa SMK</option>
+                            <option>Mahasiswa</option>
+                            <option>Pencari Kerja</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Pilih Paket</label>
+                        <select id="package" required>
+                            <option value="">Pilih layanan</option>
+                            <option>CV Review - Rp25.000</option>
+                            <option>Career Preparation - Rp50.000</option>
+                            <option>Application Kit - Rp20.000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Catatan Tambahan</label>
+                        <textarea id="notes" placeholder="Tuliskan kebutuhan atau pertanyaan tambahan (opsional)"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">Kirim Permintaan</button>
+
+                <div class="notice" id="notice">
+                    Permintaan berhasil divalidasi pada demo halaman. Hubungkan formulir dengan backend untuk menyimpan pesanan.
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <a href="#" class="logo">Job<span>Connect.</span></a>
+        <p>© 2026 JobConnect. Platform Informasi dan Pencarian Lowongan Kerja.</p>
+    </div>
+</footer>
+
+<script>
+function selectPackage(name) {
+    const select = document.getElementById("package");
+    const options = [...select.options];
+
+    const found = options.find(option => option.text.includes(name));
+
+    if (found) {
+        select.value = found.value;
+    }
+
+    document.getElementById("pesan").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    document.getElementById("notice").style.display = "block";
+});
+</script>
+
+</body>
+</html>
