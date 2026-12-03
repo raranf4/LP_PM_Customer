@@ -1,952 +1,1176 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profit Maximizer Customer | JobConnect</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --navy: #15233f;
-    --blue: #3568df;
-    --purple: #7657d9;
-    --background: #f7f8fc;
-    --muted: #788298;
-    --border: #e8eaf2;
-    --white: #fff;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--navy);
-    background: white;
-    line-height: 1.6;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button, input, select, textarea {
-    font: inherit;
-}
-
-.container {
-    width: min(1120px, 90%);
-    margin: auto;
-}
-
-/* NAVBAR */
-.navbar {
-    height: 78px;
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-family: 'Manrope', sans-serif;
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: var(--blue);
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    font-size: 14px;
-    color: #68758b;
-}
-
-.nav-links a:hover {
-    color: var(--blue);
-}
-
-.nav-button {
-    background: var(--blue);
-    color: white;
-    padding: 11px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* HERO */
-.hero {
-    background: var(--background);
-    padding: 90px 0;
-    overflow: hidden;
-}
-
-.hero-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.eyebrow {
-    display: inline-block;
-    color: var(--blue);
-    background: #eaf0ff;
-    padding: 7px 13px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .7px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(35px, 5vw, 54px);
-    line-height: 1.17;
-    letter-spacing: -2px;
-    margin-bottom: 22px;
-}
-
-.hero h1 span {
-    color: var(--blue);
-}
-
-.hero p {
-    color: var(--muted);
-    font-size: 15px;
-    max-width: 490px;
-    margin-bottom: 30px;
-}
-
-.primary-button {
-    display: inline-block;
-    background: var(--blue);
-    color: white;
-    padding: 14px 23px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.primary-button:hover {
-    background: #214fbd;
-    transform: translateY(-2px);
-}
-
-.hero-note {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 16px;
-}
-
-/* VISUAL */
-.career-preview {
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    box-shadow: 0 20px 60px rgba(28,48,91,.08);
-    transform: rotate(1deg);
-}
-
-.preview-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 17px;
-    border-bottom: 1px solid var(--border);
-}
-
-.preview-header strong {
-    font-size: 14px;
-}
-
-.preview-header span {
-    font-size: 11px;
-    color: var(--blue);
-    font-weight: 700;
-}
-
-.cv-preview {
-    margin-top: 20px;
-    background: #f8f9fd;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-}
-
-.cv-top {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 20px;
-}
-
-.cv-avatar {
-    width: 42px;
-    height: 42px;
-    background: #dce6ff;
-    border-radius: 50%;
-}
-
-.cv-top strong {
-    font-size: 13px;
-    display: block;
-}
-
-.cv-top small {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.cv-line {
-    height: 7px;
-    background: #e3e8f3;
-    border-radius: 20px;
-    margin: 10px 0;
-}
-
-.cv-line.short {
-    width: 60%;
-}
-
-.cv-line.medium {
-    width: 82%;
-}
-
-.cv-label {
-    font-size: 10px;
-    color: var(--blue);
-    font-weight: 800;
-    margin-top: 18px;
-}
-
-.preview-bottom {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.preview-box {
-    background: #edf2ff;
-    padding: 14px;
-    border-radius: 9px;
-}
-
-.preview-box strong {
-    display: block;
-    color: var(--blue);
-    font-size: 15px;
-}
-
-.preview-box small {
-    font-size: 10px;
-    color: #697894;
-}
-
-/* SECTION */
-section {
-    padding: 85px 0;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 660px;
-    margin: 0 auto 45px;
-}
-
-.section-heading span {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.section-heading h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 34px;
-    line-height: 1.25;
-    letter-spacing: -1px;
-    margin: 12px 0;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* BENEFITS */
-.benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.benefit {
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 26px;
-}
-
-.benefit-number {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.benefit h3 {
-    font-size: 17px;
-    margin: 14px 0 8px;
-}
-
-.benefit p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* PACKAGES */
-.packages-section {
-    background: var(--background);
-}
-
-.package-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    align-items: stretch;
-}
-
-.package {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-}
-
-.package.featured {
-    border: 2px solid var(--blue);
-    box-shadow: 0 15px 40px rgba(53,104,223,.10);
-}
-
-.package-label {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.package h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 20px;
-    margin: 13px 0 7px;
-}
-
-.package-description {
-    color: var(--muted);
-    font-size: 13px;
-    min-height: 42px;
-}
-
-.price {
-    font-family: 'Manrope', sans-serif;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin: 22px 0;
-}
-
-.package ul {
-    list-style: none;
-    border-top: 1px solid var(--border);
-    padding-top: 18px;
-    margin-bottom: 25px;
-    flex: 1;
-}
-
-.package li {
-    font-size: 13px;
-    color: #58657b;
-    margin: 11px 0;
-}
-
-.package li::before {
-    content: "✓";
-    color: var(--blue);
-    font-weight: 800;
-    margin-right: 9px;
-}
-
-.package-button {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--blue);
-    border-radius: 8px;
-    color: var(--blue);
-    background: white;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.package-button:hover,
-.featured .package-button {
-    background: var(--blue);
-    color: white;
-}
-
-/* PROCESS */
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.process-item {
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.process-number {
-    font-family: 'Manrope', sans-serif;
-    color: #c8d5f5;
-    font-size: 35px;
-    font-weight: 800;
-}
-
-.process-item h3 {
-    font-size: 16px;
-    margin: 8px 0;
-}
-
-.process-item p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* ORDER */
-.order-section {
-    background: var(--background);
-}
-
-.order-wrapper {
-    max-width: 720px;
-    margin: auto;
-    padding: 38px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-}
-
-.order-wrapper h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.order-wrapper > p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 27px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
-}
-
-.form-group {
-    margin-bottom: 17px;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-.form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    outline: none;
-    background: white;
-    font-size: 13px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--blue);
-}
-
-.form-group textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.submit-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: var(--navy);
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.submit-button:hover {
-    background: var(--blue);
-}
-
-.notice {
-    display: none;
-    margin-top: 15px;
-    padding: 13px;
-    background: #edf5ff;
-    color: #2456a5;
-    border-radius: 8px;
-    font-size: 13px;
-}
-
-/* FOOTER */
-footer {
-    background: var(--navy);
-    color: white;
-    padding: 30px 0;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-footer p {
-    color: #aab7cc;
-    font-size: 12px;
-}
-
-@media(max-width: 850px) {
-    .hero-content {
-        grid-template-columns: 1fr;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Simulation | JobConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1746b5;
+      --navy: #101d38;
+      --text: #26344d;
+      --muted: #718096;
+      --light: #f5f8ff;
+      --border: #e5eaf2;
+      --white: #ffffff;
     }
 
-    .career-preview {
-        max-width: 500px;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .package-grid,
-    .benefit-grid {
-        grid-template-columns: 1fr 1fr;
+    html {
+      scroll-behavior: smooth;
     }
-}
 
-@media(max-width: 600px) {
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
     .nav-links {
-        display: none;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #526078;
     }
 
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-button {
+      background: var(--primary);
+      color: white !important;
+      padding: 11px 19px;
+      border-radius: 8px;
+    }
+
+    /* BUTTON */
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 23px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid #d6deeb;
+      color: var(--navy);
+      background: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* HERO */
     .hero {
-        padding: 65px 0;
+      background: linear-gradient(120deg, #f2f6ff 0%, #ffffff 65%);
+      padding: 95px 0 90px;
+      overflow: hidden;
     }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #e7efff;
+      color: var(--primary);
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 5vw, 55px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(30, 64, 130, .10);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .hero-card > p {
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .question {
+      padding: 15px;
+      background: var(--light);
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .question-number {
+      background: #dce8ff;
+      color: var(--primary);
+      font-weight: 800;
+      width: 27px;
+      height: 27px;
+      min-width: 27px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* GENERAL SECTION */
     section {
-        padding: 60px 0;
+      padding: 85px 0;
     }
 
-    .package-grid,
-    .benefit-grid,
-    .process-grid,
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .form-group.full {
-        grid-column: auto;
-    }
-
-    .order-wrapper {
-        padding: 24px;
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
     }
 
     .section-heading h2 {
-        font-size: 27px;
+      font-size: 34px;
+      line-height: 1.25;
+      color: var(--navy);
+      letter-spacing: -1px;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* PROBLEM */
+    .problem {
+      background: white;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .problem-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .problem-card h3 {
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 9px;
+    }
+
+    .problem-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #edf3ff;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    /* BENEFITS */
+    .benefits {
+      background: var(--light);
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .benefit-item {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 23px;
+      border-radius: 12px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .check {
+      width: 27px;
+      height: 27px;
+      min-width: 27px;
+      background: #e5efff;
+      color: var(--primary);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .benefit-item h3 {
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .benefit-item p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PACKAGES */
+    .packages {
+      background: white;
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .package-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      position: relative;
+      background: white;
+    }
+
+    .package-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 15px 40px rgba(37, 99, 235, .10);
+    }
+
+    .popular {
+      position: absolute;
+      top: -14px;
+      right: 22px;
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .package-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .package-description {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 45px;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 22px 0;
+      letter-spacing: -1px;
+    }
+
+    .price small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .package-list {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .package-list li {
+      font-size: 13px;
+      color: var(--text);
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f2f6;
+    }
+
+    .package-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .package-card .btn {
+      width: 100%;
+    }
+
+    .package-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 25px;
+    }
+
+    /* PROCESS */
+    .process {
+      background: var(--light);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-item {
+      text-align: center;
+      padding: 20px 13px;
+    }
+
+    .process-number {
+      width: 45px;
+      height: 45px;
+      margin: 0 auto 17px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .process-item h3 {
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .process-item p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    /* ORDER */
+    .order {
+      background: var(--light);
+    }
+
+    .order-wrapper {
+      max-width: 720px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(30, 64, 130, .06);
+    }
+
+    .order-wrapper h2 {
+      color: var(--navy);
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .order-wrapper > p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid #dce3ee;
+      border-radius: 8px;
+      padding: 12px 13px;
+      outline: none;
+      font-size: 13px;
+      color: var(--text);
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    .order-wrapper button {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 13px;
+      text-align: center;
+    }
+
+    /* CTA */
+    .final-cta {
+      padding: 65px 0;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      color: white;
+      font-size: 32px;
+      margin-bottom: 13px;
+    }
+
+    .final-cta p {
+      color: #c1cbe0;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b152b;
+      color: #aab6ca;
+      padding: 28px 0;
+      font-size: 12px;
     }
 
     .footer-content {
-        flex-direction: column;
-        text-align: center;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
     }
-}
-</style>
+
+    .footer-content strong {
+      color: white;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-card {
+        max-width: 520px;
+      }
+
+      .problem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a:not(.nav-button) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .benefit-grid,
+      .package-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .order-wrapper {
+        padding: 23px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .final-cta h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="navbar">
+  <nav>
     <div class="container nav-content">
-        <a href="#" class="logo">Job<span>Connect.</span></a>
+      <a href="#" class="logo">Job<span>Connect</span></a>
 
-        <nav class="nav-links">
-            <a href="#manfaat">Manfaat</a>
-            <a href="#paket">Pilihan Paket</a>
-            <a href="#cara-kerja">Cara Kerja</a>
-        </nav>
-
-        <a href="#paket" class="nav-button">Lihat Paket</a>
+      <div class="nav-links">
+        <a href="#manfaat">Manfaat</a>
+        <a href="#paket">Paket</a>
+        <a href="#proses">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pesan" class="nav-button">Pesan Layanan</a>
+      </div>
     </div>
-</header>
+  </nav>
 
-<main>
+  <header class="hero">
+    <div class="container hero-grid">
 
-<section class="hero">
-    <div class="container hero-content">
+      <div>
+        <span class="eyebrow">INTERVIEW SIMULATION BY JOBCONNECT</span>
 
-        <div>
-            <span class="eyebrow">CAREER DEVELOPMENT SERVICE</span>
+        <h1>
+          Hadapi Wawancara Kerja dengan
+          <span>Lebih Siap dan Percaya Diri.</span>
+        </h1>
 
-            <h1>
-                Persiapkan Kariermu, Mulai dari <span>Sekarang.</span>
-            </h1>
+        <p>
+          Sudah menemukan pekerjaan yang ingin dilamar, tetapi masih
+          bingung menghadapi wawancara? Persiapkan dirimu melalui
+          layanan simulasi wawancara kerja JobConnect.
+        </p>
 
+        <div class="hero-actions">
+          <a href="#paket" class="btn btn-primary">Lihat Paket Layanan</a>
+          <a href="#proses" class="btn btn-outline">Pelajari Cara Kerjanya</a>
+        </div>
+
+        <div class="hero-note">
+          Persiapan lebih terarah untuk menghadapi proses seleksi kerja.
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Sudah Siap Menjawab Pertanyaan HRD?</h3>
+        <p>
+          Kenali beberapa pertanyaan yang umum muncul dalam wawancara kerja.
+        </p>
+
+        <div class="question">
+          <span class="question-number">1</span>
+          <span>Ceritakan tentang diri Anda.</span>
+        </div>
+
+        <div class="question">
+          <span class="question-number">2</span>
+          <span>Apa kelebihan dan kekurangan Anda?</span>
+        </div>
+
+        <div class="question">
+          <span class="question-number">3</span>
+          <span>Mengapa Anda tertarik melamar posisi ini?</span>
+        </div>
+
+        <div class="question">
+          <span class="question-number">4</span>
+          <span>Bagaimana Anda menghadapi tantangan dalam pekerjaan?</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <section class="problem">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Wawancara Kerja Tidak Selalu Mudah</h2>
+        <p>
+          Persiapan yang kurang matang dapat membuat pencari kerja
+          kesulitan menyampaikan kemampuan dan pengalamannya.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+
+        <div class="problem-card">
+          <div class="card-mark">01</div>
+          <h3>Bingung Menjawab Pertanyaan</h3>
+          <p>
+            Tidak tahu bagaimana menyusun jawaban yang jelas dan sesuai
+            dengan pertanyaan pewawancara.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="card-mark">02</div>
+          <h3>Kurang Persiapan</h3>
+          <p>
+            Belum memahami hal-hal yang perlu dipersiapkan sebelum
+            mengikuti wawancara kerja.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="card-mark">03</div>
+          <h3>Sulit Menjelaskan Potensi Diri</h3>
+          <p>
+            Kesulitan menjelaskan keterampilan, pengalaman, dan alasan
+            memilih posisi pekerjaan tertentu.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits" id="manfaat">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>Persiapkan Wawancaramu dengan Lebih Terarah</h2>
+        <p>
+          Dapatkan pengalaman latihan yang membantu kamu memahami
+          proses wawancara dan mempersiapkan jawaban.
+        </p>
+      </div>
+
+      <div class="benefit-grid">
+
+        <div class="benefit-item">
+          <div class="check">✓</div>
+          <div>
+            <h3>Latihan Pertanyaan Wawancara</h3>
             <p>
-                Tingkatkan kesiapan dalam melamar pekerjaan dengan layanan
-                pendukung karier JobConnect. Mulai dari evaluasi CV hingga
-                perlengkapan melamar kerja yang lebih terstruktur.
+              Berlatih menjawab pertanyaan umum maupun pertanyaan
+              yang berkaitan dengan posisi pekerjaan.
             </p>
-
-            <a href="#paket" class="primary-button">Temukan Paket yang Sesuai</a>
-
-            <div class="hero-note">
-                Layanan pendukung karier untuk fresh graduate dan pencari kerja.
-            </div>
+          </div>
         </div>
 
-        <div class="career-preview">
-
-            <div class="preview-header">
-                <strong>Career Preparation</strong>
-                <span>JOBCONNECT</span>
-            </div>
-
-            <div class="cv-preview">
-                <div class="cv-top">
-                    <div class="cv-avatar"></div>
-                    <div>
-                        <strong>Curriculum Vitae</strong>
-                        <small>Professional CV Preview</small>
-                    </div>
-                </div>
-
-                <div class="cv-label">PROFILE</div>
-                <div class="cv-line"></div>
-                <div class="cv-line medium"></div>
-
-                <div class="cv-label">EDUCATION</div>
-                <div class="cv-line"></div>
-                <div class="cv-line short"></div>
-
-                <div class="cv-label">SKILLS</div>
-                <div class="cv-line medium"></div>
-            </div>
-
-            <div class="preview-bottom">
-                <div class="preview-box">
-                    <strong>01</strong>
-                    <small>CV Review</small>
-                </div>
-
-                <div class="preview-box">
-                    <strong>02</strong>
-                    <small>Career Guide</small>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<section id="manfaat">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>Career Support</span>
-            <h2>Lebih Siap Menghadapi Dunia Kerja</h2>
+        <div class="benefit-item">
+          <div class="check">✓</div>
+          <div>
+            <h3>Evaluasi Jawaban</h3>
             <p>
-                Persiapkan kebutuhan melamar kerja melalui materi dan layanan
-                pendukung yang dirancang untuk membantu pencari kerja.
+              Mendapatkan masukan untuk membantu menyusun jawaban
+              yang lebih jelas dan terstruktur.
             </p>
+          </div>
         </div>
 
-        <div class="benefit-grid">
-
-            <div class="benefit">
-                <span class="benefit-number">01 / CV</span>
-                <h3>CV Lebih Terarah</h3>
-                <p>Dapatkan masukan untuk memperbaiki struktur dan isi CV agar lebih informatif.</p>
-            </div>
-
-            <div class="benefit">
-                <span class="benefit-number">02 / PREPARATION</span>
-                <h3>Persiapan Lebih Lengkap</h3>
-                <p>Pelajari panduan dan materi yang mendukung proses melamar pekerjaan.</p>
-            </div>
-
-            <div class="benefit">
-                <span class="benefit-number">03 / APPLICATION</span>
-                <h3>Dokumen Lebih Terstruktur</h3>
-                <p>Gunakan template dan checklist untuk membantu menyiapkan dokumen lamaran.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="packages-section" id="paket">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>Career Packages</span>
-            <h2>Pilih Layanan Sesuai Kebutuhanmu</h2>
+        <div class="benefit-item">
+          <div class="check">✓</div>
+          <div>
+            <h3>Persiapan Sesuai Posisi</h3>
             <p>
-                Tersedia beberapa pilihan layanan pendukung karier
-                dengan manfaat dan harga yang berbeda.
+              Latihan dapat disesuaikan dengan posisi pekerjaan
+              yang sedang kamu incar.
             </p>
+          </div>
         </div>
 
-        <div class="package-grid">
-
-            <article class="package">
-                <span class="package-label">Paket 01</span>
-                <h3>CV Review</h3>
-                <p class="package-description">Evaluasi dan masukan untuk meningkatkan kualitas CV.</p>
-
-                <div class="price">Rp25.000</div>
-
-                <ul>
-                    <li>Evaluasi struktur CV</li>
-                    <li>Masukan isi dan informasi</li>
-                    <li>Rekomendasi perbaikan</li>
-                    <li>Saran penyusunan CV</li>
-                </ul>
-
-                <button class="package-button" onclick="selectPackage('CV Review')">
-                    Pilih Paket
-                </button>
-            </article>
-
-            <article class="package featured">
-                <span class="package-label">Paket 02 · Rekomendasi</span>
-                <h3>Career Preparation</h3>
-                <p class="package-description">Paket persiapan karier dengan materi yang lebih lengkap.</p>
-
-                <div class="price">Rp50.000</div>
-
-                <ul>
-                    <li>Fasilitas CV Review</li>
-                    <li>Panduan persiapan wawancara</li>
-                    <li>Template surat lamaran</li>
-                    <li>Checklist persiapan melamar</li>
-                </ul>
-
-                <button class="package-button" onclick="selectPackage('Career Preparation')">
-                    Pilih Paket
-                </button>
-            </article>
-
-            <article class="package">
-                <span class="package-label">Paket 03</span>
-                <h3>Application Kit</h3>
-                <p class="package-description">Perlengkapan dokumen untuk membantu proses melamar kerja.</p>
-
-                <div class="price">Rp20.000</div>
-
-                <ul>
-                    <li>Template CV profesional</li>
-                    <li>Template surat lamaran</li>
-                    <li>Checklist dokumen lamaran</li>
-                    <li>Panduan penggunaan template</li>
-                </ul>
-
-                <button class="package-button" onclick="selectPackage('Application Kit')">
-                    Pilih Paket
-                </button>
-            </article>
-
+        <div class="benefit-item">
+          <div class="check">✓</div>
+          <div>
+            <h3>Persiapan Menghadapi HRD</h3>
+            <p>
+              Memahami cara memperkenalkan diri dan menyampaikan
+              potensi secara profesional.
+            </p>
+          </div>
         </div>
+
+      </div>
     </div>
-</section>
+  </section>
 
-<section id="cara-kerja">
+  <section class="packages" id="paket">
     <div class="container">
 
-        <div class="section-heading">
-            <span>How It Works</span>
-            <h2>Mulai Persiapan Kariermu</h2>
-            <p>Ikuti langkah sederhana untuk mengajukan layanan.</p>
+      <div class="section-heading">
+        <h2>Pilih Paket Simulasi Wawancara</h2>
+        <p>
+          Pilih layanan sesuai kebutuhan persiapan wawancara kerja kamu.
+        </p>
+      </div>
+
+      <div class="package-grid">
+
+        <div class="package-card">
+          <h3>Basic Interview</h3>
+          <p class="package-description">
+            Untuk kamu yang ingin mulai berlatih menghadapi pertanyaan wawancara.
+          </p>
+
+          <div class="price">
+            Rp25.000
+            <small>/ sesi</small>
+          </div>
+
+          <ul class="package-list">
+            <li>Latihan pertanyaan wawancara umum</li>
+            <li>Persiapan memperkenalkan diri</li>
+            <li>Contoh pertanyaan HRD</li>
+            <li>Checklist persiapan wawancara</li>
+          </ul>
+
+          <button class="btn btn-outline"
+            onclick="selectPackage('Basic Interview')">
+            Pilih Paket
+          </button>
         </div>
 
-        <div class="process-grid">
+        <div class="package-card featured">
+          <span class="popular">PAKET REKOMENDASI</span>
 
-            <div class="process-item">
-                <div class="process-number">01</div>
-                <h3>Pilih Layanan</h3>
-                <p>Tentukan paket sesuai kebutuhan persiapan kariermu.</p>
-            </div>
+          <h3>Professional Interview</h3>
+          <p class="package-description">
+            Persiapan lebih lengkap dengan latihan dan evaluasi jawaban.
+          </p>
 
-            <div class="process-item">
-                <div class="process-number">02</div>
-                <h3>Isi Data Pemesanan</h3>
-                <p>Lengkapi informasi dan detail layanan yang dipilih.</p>
-            </div>
+          <div class="price">
+            Rp50.000
+            <small>/ sesi</small>
+          </div>
 
-            <div class="process-item">
-                <div class="process-number">03</div>
-                <h3>Konfirmasi Pesanan</h3>
-                <p>Ikuti informasi selanjutnya untuk proses pembayaran dan penerimaan layanan.</p>
-            </div>
+          <ul class="package-list">
+            <li>Semua fasilitas Basic Interview</li>
+            <li>Simulasi wawancara sesuai posisi</li>
+            <li>Evaluasi dan masukan jawaban</li>
+            <li>Latihan pertanyaan situasional</li>
+            <li>Rekomendasi perbaikan jawaban</li>
+          </ul>
 
+          <button class="btn btn-primary"
+            onclick="selectPackage('Professional Interview')">
+            Pilih Paket
+          </button>
         </div>
+
+      </div>
+
+      <p class="package-note">
+        Harga dan fasilitas paket dapat disesuaikan dengan layanan
+        yang benar-benar disediakan oleh JobConnect.
+      </p>
+
     </div>
-</section>
+  </section>
 
-<section class="order-section" id="pesan">
+  <section class="process" id="proses">
     <div class="container">
 
-        <div class="order-wrapper">
-            <h2>Pesan Layanan Karier</h2>
-            <p>Isi informasi berikut untuk mengajukan layanan JobConnect.</p>
+      <div class="section-heading">
+        <h2>Bagaimana Cara Mengikuti Layanan Ini?</h2>
+        <p>
+          Proses pemesanan dibuat sederhana agar kamu bisa segera
+          mempersiapkan wawancara.
+        </p>
+      </div>
 
-            <form id="orderForm">
+      <div class="process-grid">
 
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label>Nama Lengkap</label>
-                        <input type="text" id="name" placeholder="Nama lengkap" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="email" placeholder="email@contoh.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Nomor WhatsApp</label>
-                        <input type="tel" id="phone" placeholder="08xxxxxxxxxx" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Status Saat Ini</label>
-                        <select id="status" required>
-                            <option value="">Pilih status</option>
-                            <option>Fresh Graduate</option>
-                            <option>Siswa SMK</option>
-                            <option>Mahasiswa</option>
-                            <option>Pencari Kerja</option>
-                            <option>Lainnya</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group full">
-                        <label>Pilih Paket</label>
-                        <select id="package" required>
-                            <option value="">Pilih layanan</option>
-                            <option>CV Review - Rp25.000</option>
-                            <option>Career Preparation - Rp50.000</option>
-                            <option>Application Kit - Rp20.000</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group full">
-                        <label>Catatan Tambahan</label>
-                        <textarea id="notes" placeholder="Tuliskan kebutuhan atau pertanyaan tambahan (opsional)"></textarea>
-                    </div>
-
-                </div>
-
-                <button type="submit" class="submit-button">Kirim Permintaan</button>
-
-                <div class="notice" id="notice">
-                    Permintaan berhasil divalidasi pada demo halaman. Hubungkan formulir dengan backend untuk menyimpan pesanan.
-                </div>
-
-            </form>
+        <div class="process-item">
+          <div class="process-number">1</div>
+          <h3>Pilih Paket</h3>
+          <p>Pilih jenis layanan yang sesuai dengan kebutuhanmu.</p>
         </div>
 
+        <div class="process-item">
+          <div class="process-number">2</div>
+          <h3>Kirim Permintaan</h3>
+          <p>Isi formulir pemesanan dan kirim melalui WhatsApp.</p>
+        </div>
+
+        <div class="process-item">
+          <div class="process-number">3</div>
+          <h3>Konfirmasi</h3>
+          <p>Tim JobConnect menghubungi kamu untuk konfirmasi layanan.</p>
+        </div>
+
+        <div class="process-item">
+          <div class="process-number">4</div>
+          <h3>Mulai Latihan</h3>
+          <p>Ikuti sesi latihan sesuai paket yang telah dipilih.</p>
+        </div>
+
+      </div>
     </div>
-</section>
+  </section>
 
-</main>
+  <section id="faq">
+    <div class="container">
 
-<footer>
+      <div class="section-heading">
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <p>Informasi sebelum kamu memesan layanan Interview Simulation.</p>
+      </div>
+
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Apa itu Interview Simulation JobConnect?</summary>
+          <p>
+            Interview Simulation merupakan layanan latihan wawancara
+            kerja untuk membantu pencari kerja mempersiapkan diri
+            menghadapi proses seleksi perusahaan.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Siapa yang bisa menggunakan layanan ini?</summary>
+          <p>
+            Layanan ini ditujukan bagi fresh graduate, siswa SMK,
+            mahasiswa, lulusan perguruan tinggi, dan pencari kerja
+            yang ingin mempersiapkan wawancara.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah latihan bisa disesuaikan dengan posisi pekerjaan?</summary>
+          <p>
+            Pada paket Professional Interview, latihan dapat
+            disesuaikan dengan posisi pekerjaan yang sedang dituju.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah layanan ini menjamin saya diterima bekerja?</summary>
+          <p>
+            Tidak. Layanan ini membantu meningkatkan kesiapan
+            menghadapi wawancara, tetapi keputusan penerimaan tetap
+            menjadi kewenangan perusahaan.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="pesan">
+    <div class="container">
+
+      <div class="order-wrapper">
+        <h2>Pesan Layanan Sekarang</h2>
+        <p>
+          Lengkapi informasi berikut untuk mengirim permintaan
+          pemesanan Interview Simulation.
+        </p>
+
+        <form id="orderForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="name">Nama Lengkap</label>
+              <input type="text" id="name"
+                placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email"
+                placeholder="nama@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Nomor WhatsApp</label>
+              <input type="tel" id="phone"
+                placeholder="08xxxxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+              <label for="package">Pilih Paket</label>
+              <select id="package" required>
+                <option value="">Pilih paket layanan</option>
+                <option value="Basic Interview">Basic Interview - Rp25.000</option>
+                <option value="Professional Interview">Professional Interview - Rp50.000</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="position">Posisi Pekerjaan yang Dituju</label>
+              <input type="text" id="position"
+                placeholder="Contoh: Web Developer, Admin, Desainer">
+            </div>
+
+            <div class="form-group full">
+              <label for="notes">Informasi Tambahan</label>
+              <textarea id="notes"
+                placeholder="Ceritakan kebutuhan atau hal yang ingin dipersiapkan..."></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Kirim Permintaan Pemesanan
+          </button>
+
+          <p class="form-note">
+            Data pemesanan akan diteruskan melalui WhatsApp JobConnect.
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <h2>Persiapkan Dirimu Sebelum Hari Wawancara.</h2>
+      <p>
+        Mulai latihan dan hadapi proses seleksi kerja dengan persiapan
+        yang lebih terarah bersama JobConnect.
+      </p>
+      <a href="#paket" class="btn btn-primary">
+        Pilih Paket Interview
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
     <div class="container footer-content">
-        <a href="#" class="logo">Job<span>Connect.</span></a>
-        <p>© 2026 JobConnect. Platform Informasi dan Pencarian Lowongan Kerja.</p>
+      <div>
+        <strong>JobConnect</strong> — Platform Informasi dan Pencarian Lowongan Kerja
+      </div>
+      <div>© 2026 JobConnect. All Rights Reserved.</div>
     </div>
-</footer>
+  </footer>
 
-<script>
-function selectPackage(name) {
-    const select = document.getElementById("package");
-    const options = [...select.options];
+  <script>
+    const NOMOR_WHATSAPP = "6281234567890";
 
-    const found = options.find(option => option.text.includes(name));
+    function selectPackage(packageName) {
+      const packageSelect = document.getElementById("package");
+      packageSelect.value = packageName;
 
-    if (found) {
-        select.value = found.value;
+      document.getElementById("pesan").scrollIntoView({
+        behavior: "smooth"
+      });
     }
 
-    document.getElementById("pesan").scrollIntoView({
-        behavior: "smooth"
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const selectedPackage = document.getElementById("package").value;
+      const position = document.getElementById("position").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!name || !email || !phone || !selectedPackage) {
+        alert("Mohon lengkapi semua data yang wajib diisi.");
+        return;
+      }
+
+      const message =
+`Halo Admin JobConnect, saya ingin memesan layanan Interview Simulation.
+
+Nama: ${name}
+Email: ${email}
+Nomor WhatsApp: ${phone}
+Paket: ${selectedPackage}
+Posisi Pekerjaan: ${position || "-"}
+
+Informasi Tambahan:
+${notes || "-"}
+
+Mohon informasi lebih lanjut mengenai proses pemesanan. Terima kasih.`;
+
+      const whatsappURL =
+        "https://wa.me/" + NOMOR_WHATSAPP +
+        "?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
     });
-}
-
-document.getElementById("orderForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    if (!this.reportValidity()) return;
-
-    document.getElementById("notice").style.display = "block";
-});
-</script>
+  </script>
 
 </body>
 </html>
